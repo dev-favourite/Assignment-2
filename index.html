@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🛒 Shopping Cart System</h1>
+
+    <div class="cart">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price (₦)</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody id="cartBody">
+
+            </tbody>
+
+        </table>
+
+        <div class="summary">
+
+            <p><strong>Subtotal:</strong>
+                <span id="subtotal">₦0.00</span>
+            </p>
+
+            <p><strong>VAT (7.5%):</strong>
+                <span id="vat">₦0.00</span>
+            </p>
+
+            <p class="grand-total">
+                <strong>Total:</strong>
+                <span id="total">₦0.00</span>
+            </p>
+
+            <div class="expensive">
+                <h3>Most Expensive Item</h3>
+                <p id="expensiveItem">None</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+function updateReceipt(){
+
+    let cartBody = document.getElementById("cartBody");
+
+    cartBody.innerHTML = "";
+
+    cart.forEach(item=>{
+
+        let row = `
+        <tr>
+            <td>${item.name}</td>
+            <td>₦${item.price}</td>
+            <td>${item.quantity}</td>
+            <td>₦${item.price * item.quantity}</td>
+        </tr>
+        `;
+
+        cartBody.innerHTML += row;
+
+    });
+
+    document.getElementById("subtotal").innerHTML =
+        "₦" + calculateSubtotal().toFixed(2);
+
+    document.getElementById("vat").innerHTML =
+        "₦" + calculateVAT().toFixed(2);
+
+    document.getElementById("total").innerHTML =
+        "₦" + calculateTotal().toFixed(2);
+
+    let expensive = findMostExpensiveItem();
+
+    if(expensive){
+        document.getElementById("expensiveItem").innerHTML =
+        `${expensive.name} - ₦${expensive.price}`;
+    }
+
+}
+
+updateReceipt();
+
+</script>
+
+</body>
+</html>
